@@ -1,0 +1,26 @@
+# Environments
+.venv/
+env/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# dbt
+cryptodbt/target/
+cryptodbt/dbt_packages/
+cryptodbt/logs/
+# Profiles can contain sensitive credentials
+cryptodbt/profiles.yml
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

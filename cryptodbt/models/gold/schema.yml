@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: dim_coins
+    description: "Unique list of all tracked cryptocurrencies"
+    columns:
+      - name: coin_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_market_prices
+    description: "Time-series of market metrics for each coin"
+    columns:
+      - name: coin_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_coins')
+                field: coin_id
+      - name: current_price
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0  # Price can't be negative
+    
+  - name: mart_crypto_performance
+    description: "Business analytics showing gainers and losers"
+    columns:
+      - name: market_cap_rank
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1  # Rank 1 is the highest; cannot be 0 or negative
+      - name: market_sentiment
+        tests:
+          - accepted_values:
+              values: ['Top Gainer', 'Top Loser', 'Stable']

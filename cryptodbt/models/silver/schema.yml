@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: stg_coins_markets
+    description: "Cleaned and type-casted cryptocurrency market data."
+    columns:
+      - name: id
+        tests:
+          - not_null  
+      - name: current_price
+        tests:
+          - not_null

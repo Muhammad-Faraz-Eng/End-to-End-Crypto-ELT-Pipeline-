@@ -1,0 +1,5 @@
+requests
+pyodbc
+python-dotenv
+dbt-core
+dbt-sqlserver
